@@ -1,5 +1,8 @@
 package Model;
 
+import java.util.Arrays;
+import java.util.Objects;
+
 public class VideoGame
 {
   private String title;
@@ -25,7 +28,7 @@ public class VideoGame
     }
     this.title = title;
     this.console = console;
-    this.playtime = playTime.copy();
+    setPlayTime(playTime.copy());
     this.myDate = myDate.copy();
     updateGenres(genres);
   }
@@ -69,23 +72,18 @@ public class VideoGame
   {
    return genres.clone();
   }
-  public void setPlayTime(int minutes, int hours)
+  public void setPlayTime(PlayTime playTime)
   {
-    if (minutes >= 60 || minutes < 0 || hours < 0)
+    if (playTime == null)
     {
-      throw new IllegalArgumentException("Time incorrect" + hours + minutes);
+      throw new IllegalArgumentException("Playtime cannot be null");
     }
-    if(playtime == null)
-    {
-      playtime = new PlayTime(minutes, hours);
-    }
-    else
-    {
-      playtime.setPlayTime(minutes, hours);
-    }
+
+    this.playtime = playTime.copy();
   }
   public void updateGenres(Genre[] genres) {
-    if (genres == null || genres.length < 1 || genres.length > MAX_NUMBER_OF_GENRES) {
+    if (genres == null || genres.length < 1 || genres.length > MAX_NUMBER_OF_GENRES)
+    {
       throw new IllegalArgumentException(
           "A game must have 1-" + MAX_NUMBER_OF_GENRES + " genres");
     }
@@ -102,5 +100,19 @@ public class VideoGame
     }
 
     this.genres = genres.clone();
+  }
+  @Override public boolean equals(Object obj)
+  {
+    if (obj == null || obj.getClass() != getClass())
+    {
+      return false;
+    }
+    VideoGame other = (VideoGame) obj;
+    return title.equals(other.title) && Objects.equals(playtime, other.playtime)
+        && console.equals(other.console) && myDate.equals(other.myDate) && Arrays.equals(genres, other.genres);
+  }
+  @Override public String toString()
+  {
+    return title + " (" + console + ", " + playtime + ", " + Arrays.toString(genres) + ", " + myDate + ")";
   }
 }

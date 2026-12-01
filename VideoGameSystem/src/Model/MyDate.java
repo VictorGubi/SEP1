@@ -76,4 +76,8 @@ public class MyDate
     MyDate other = (MyDate) obj;
     return day == other.day && month == other.month && year == other.year;
   }
+  @Override public String toString()
+  {
+    return String.format("%02d:%02d:%02d", day, month, year);
+  }
 }

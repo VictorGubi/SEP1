@@ -43,4 +43,8 @@ public class PlayTime
     PlayTime other = (PlayTime) obj;
     return minutes == other.minutes && hours == other.hours;
   }
+  @Override public String toString()
+  {
+    return String.format("%.2f timer", hours + minutes / 60.0);
+  }
 }
