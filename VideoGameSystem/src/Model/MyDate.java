@@ -2,8 +2,9 @@ package Model;
 
 import java.time.LocalDate;
 import java.util.Objects;
+import java.util.Comparator;
 
-public class MyDate
+public class MyDate implements Comparable<MyDate>
 {
   private int day;
   private int month;
@@ -79,5 +80,12 @@ public class MyDate
   @Override public String toString()
   {
     return String.format("%02d:%02d:%02d", day, month, year);
+  }
+
+  @Override public int compareTo(MyDate other)
+  {
+    if(year != other.year) return Integer.compare(year, other.year);
+    if(month != other.month) return Integer.compare(month, other.month);
+    return Integer.compare(day, other.day);
   }
 }

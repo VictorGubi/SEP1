@@ -1,5 +1,23 @@
 package Mediator;
 
-public interface VideoGameSystemModel
-{
+import Model.Console;
+import Model.Genre;
+import Model.VideoGame;
+import Model.VideoGameList;
+
+import java.util.ArrayList;
+
+public interface VideoGameSystemModel {
+  void addVideoGame(VideoGame videoGame);
+  void removeVideoGame(VideoGame videoGame);
+  ArrayList<VideoGame> sortVideoGamesByDateAdded();
+  ArrayList<VideoGame> sortVideoGamesByPlayTime();
+  ArrayList<VideoGame> sortVideoGamesByName();
+  ArrayList<VideoGame> getVideoGamesByGenre(Genre genre);
+  ArrayList<VideoGame> getVideoGamesByConsole(Console console);
+  void clear();
+  int getAllVideoGames();
+  void updatePlayTime(VideoGame videoGame, int hour, int minute);
+  void updateGenre(VideoGame videoGame, Genre[] genres);
+  int getNumberOfVideoGames();
 }

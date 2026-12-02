@@ -30,7 +30,7 @@ public class VideoGame
     this.console = console;
     setPlayTime(playTime.copy());
     this.myDate = myDate.copy();
-    updateGenres(genres);
+    setGenres(genres);
   }
   public VideoGame(String title, Console console, Genre[] genres)
   {
@@ -50,7 +50,7 @@ public class VideoGame
     this.console = console;
     this.playtime = new PlayTime(0,0);
     this.myDate = myDate.copy();
-    updateGenres(genres);
+    setGenres(genres);
   }
   public String getTitle()
   {
@@ -81,7 +81,7 @@ public class VideoGame
 
     this.playtime = playTime.copy();
   }
-  public void updateGenres(Genre[] genres) {
+  public void setGenres(Genre[] genres) {
     if (genres == null || genres.length < 1 || genres.length > MAX_NUMBER_OF_GENRES)
     {
       throw new IllegalArgumentException(

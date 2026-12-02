@@ -1,5 +1,95 @@
 package Mediator;
 
-public class VideoGameSystem
+import Model.Console;
+import Model.Genre;
+import Model.VideoGame;
+import Model.VideoGameList;
+
+import java.util.ArrayList;
+
+public class VideoGameSystem implements VideoGameSystemModel
 {
+  private VideoGameList videoGameList;
+  private VideoGameSystemPersistence persistence;
+
+  VideoGameSystem(VideoGameSystemPersistence persistence)
+  {
+    if(persistence == null)
+    {
+      throw new IllegalArgumentException("Persistence cannot be null");
+    }
+    this.persistence = persistence;
+    videoGameList = new VideoGameList();
+  }
+
+  public void save()
+  {
+    persistence.save(videoGameList);
+  }
+
+  public void load()
+  {
+    videoGameList = persistence.load();
+  }
+
+  @Override public void addVideoGame(VideoGame videoGame)
+  {
+    videoGameList.addVideoGame(videoGame);
+  }
+
+  @Override public void removeVideoGame(VideoGame videoGame)
+  {
+    videoGameList.removeVideoGame(videoGame);
+  }
+
+  @Override public ArrayList<VideoGame> sortVideoGamesByDateAdded()
+  {
+    return videoGameList.sortVideoGamesByDateAdded();
+  }
+
+  @Override public ArrayList<VideoGame> sortVideoGamesByPlayTime()
+  {
+    return videoGameList.sortVideoGamesByPlayTime();
+  }
+
+  @Override public ArrayList<VideoGame> sortVideoGamesByName()
+  {
+    return videoGameList.sortByVideoGamesByName();
+  }
+
+  @Override public ArrayList<VideoGame> getVideoGamesByGenre(Genre genre)
+  {
+    return videoGameList.getVideoGamesByGenres(genre);
+  }
+
+  @Override public ArrayList<VideoGame> getVideoGamesByConsole(Console console)
+  {
+    return videoGameList.getVideoGamesByConsole(console);
+  }
+
+  @Override public void clear()
+  {
+    videoGameList.clear();
+  }
+
+  @Override public int getAllVideoGames()
+  {
+    return videoGameList.getNumberOfVideoGames();
+  }
+
+  @Override public void updatePlayTime(VideoGame videoGame, int hour,
+      int minute)
+  {
+    videoGameList.updatePlaytime(videoGame, hour, minute);
+  }
+
+  @Override public void updateGenre(VideoGame videoGame, Genre[] genres)
+  {
+    videoGameList.updateGenres(videoGame, genres);
+  }
+
+  @Override public int getNumberOfVideoGames()
+  {
+    return videoGameList.getNumberOfVideoGames();
+  }
 }
