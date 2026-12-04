@@ -12,7 +12,7 @@ public class VideoGameSystem implements VideoGameSystemModel
   private VideoGameList videoGameList;
   private VideoGameSystemPersistence persistence;
 
-  VideoGameSystem(VideoGameSystemPersistence persistence)
+  public VideoGameSystem(VideoGameSystemPersistence persistence)
   {
     if(persistence == null)
     {

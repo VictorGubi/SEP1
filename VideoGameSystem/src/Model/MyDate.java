@@ -1,8 +1,6 @@
 package Model;
 
 import java.time.LocalDate;
-import java.util.Objects;
-import java.util.Comparator;
 
 public class MyDate implements Comparable<MyDate>
 {

@@ -1,11 +1,7 @@
 package Model;
 
-import View.ViewHandler;
-
-import java.nio.file.attribute.UserPrincipalLookupService;
-import java.util.Arrays;
-import java.util.Comparator;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.stream.Collectors;
 
 public class VideoGameList
@@ -45,7 +41,7 @@ public class VideoGameList
   public ArrayList<VideoGame> sortVideoGamesByPlayTime()
   {
     return videoGames.stream()
-        .sorted(Comparator.comparingInt(videoGames ->videoGames.getPlaytime().getPlayTimeInMinutes()))
+        .sorted(Comparator.comparingInt(videoGames -> videoGames.getPlaytime().getPlayTimeInMinutes()))
         .collect(Collectors.toCollection(ArrayList::new));
   }
   public ArrayList<VideoGame> sortByVideoGamesByName()
