@@ -77,7 +77,7 @@ public class MyDate implements Comparable<MyDate>
   }
   @Override public String toString()
   {
-    return String.format("%02d:%02d:%02d", day, month, year);
+    return String.format("%02d-%02d-%02d", day, month, year);
   }
 
   @Override public int compareTo(MyDate other)

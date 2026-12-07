@@ -31,7 +31,7 @@ public class VideoGame
     this.title = title;
     this.console = console;
     setPlayTime(playTime.copy());
-    this.myDate = myDate.copy();
+    this.myDate = new MyDate();
     setGenres(genres);
   }
   public VideoGame(String title, Console console, Genre[] genres)
@@ -51,7 +51,7 @@ public class VideoGame
     this.title = title;
     this.console = console;
     this.playtime = new PlayTime(0,0);
-    this.myDate = myDate.copy();
+    this.myDate = new MyDate();
     setGenres(genres);
   }
   public String getTitle()

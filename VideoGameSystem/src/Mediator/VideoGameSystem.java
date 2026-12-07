@@ -35,11 +35,13 @@ public class VideoGameSystem implements VideoGameSystemModel
   @Override public void addVideoGame(VideoGame videoGame)
   {
     videoGameList.addVideoGame(videoGame);
+    save();
   }
 
   @Override public void removeVideoGame(VideoGame videoGame)
   {
     videoGameList.removeVideoGame(videoGame);
+    save();
   }
 
   @Override public ArrayList<VideoGame> sortVideoGamesByDateAdded()
@@ -81,11 +83,13 @@ public class VideoGameSystem implements VideoGameSystemModel
       int minute)
   {
     videoGameList.updatePlaytime(title, console, hour, minute);
+    save();
   }
 
   @Override public void updateGenre(String title, Console console, Genre[] genres)
   {
     videoGameList.updateGenres(title, console, genres);
+    save();
   }
 
   @Override public int getNumberOfVideoGames()

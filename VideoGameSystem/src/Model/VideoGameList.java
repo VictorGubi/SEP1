@@ -19,6 +19,12 @@ public class VideoGameList
   public void removeVideoGame(VideoGame videoGame)
   {
     videoGames.remove(videoGame);
+    for (VideoGame g : videoGames)
+    {
+      System.out.println(g.getTitle()
+          + " | samme objekt: " + (g == videoGame)
+          + " | g.equals(g): " + g.equals(g));
+    }
   }
   public void clear()
   {

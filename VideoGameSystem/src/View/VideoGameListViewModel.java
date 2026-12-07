@@ -7,6 +7,7 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 
 import java.util.ArrayList;
+import java.util.Collections;
 
 public class VideoGameListViewModel
 {
@@ -21,6 +22,7 @@ public class VideoGameListViewModel
     }
     this.model = model;
     this.list = FXCollections.observableArrayList();
+    update();
   }
 
   public ObservableList<VideoGameViewModel> getList()
@@ -30,9 +32,32 @@ public class VideoGameListViewModel
 
   public void update()
   {
+    sortByName(true);
+  }
+
+  public void sortByName(boolean ascending)
+  {
+    fill(model.sortVideoGamesByName(), ascending);
+  }
+
+  public void sortByPlayTime(boolean ascending)
+  {
+    fill(model.sortVideoGamesByPlayTime(), ascending);
+  }
+
+  public void sortByDateAdded(boolean ascending)
+  {
+    fill(model.sortVideoGamesByDateAdded(), ascending);
+  }
+
+  private void fill(ArrayList<VideoGame> videoGames, boolean ascending)
+  {
+    if (!ascending)
+    {
+      Collections.reverse(videoGames);
+    }
     list.clear();
-    ArrayList<VideoGame> videoGames = model.sortVideoGamesByName();
-    for(VideoGame videoGame : videoGames)
+    for (VideoGame videoGame : videoGames)
     {
       list.add(new VideoGameViewModel(videoGame));
     }
@@ -46,5 +71,6 @@ public class VideoGameListViewModel
   {
     model.removeVideoGame(videoGame);
     update();
+    System.out.println("remove: " + videoGame);
   }
 }

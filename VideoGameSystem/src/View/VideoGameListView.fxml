@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefHeight="400.0" prefWidth="800.0" stylesheets="@VideoGameListView.css" userData="Video Game List" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="View.VideoGameListViewController">
+   <top>
+      <HBox alignment="CENTER_LEFT" prefHeight="59.0" prefWidth="800.0" spacing="10.0" BorderPane.alignment="CENTER">
+         <children>
+            <Button mnemonicParsing="false" prefWidth="100.0" text="Add" onAction="#addButtonPressed"/>
+            <Button mnemonicParsing="false" prefWidth="100.0" text="Remove" onAction="#removeButtonPressed"/>
+            <Separator orientation="VERTICAL" prefHeight="200.0" prefWidth="412.0" visible="false" />
+            <Button mnemonicParsing="false" prefWidth="100.0" text="Filter" />
+         </children>
+         <padding>
+            <Insets bottom="10.0" left="20.0" right="20.0" top="20.0" />
+         </padding>
+      </HBox>
+   </top>
+   <center>
+      <VBox spacing="10.0" BorderPane.alignment="CENTER">
+         <children>
+            <HBox alignment="CENTER_RIGHT" spacing="10.0" />
+            <TableView fx:id="videoGameListTable" VBox.vgrow="ALWAYS">
+               <columns>
+                  <TableColumn fx:id="titleColumn" prefWidth="400.0" text="Titel" />
+                  <TableColumn fx:id="consoleColumn" prefWidth="250.0" text="Console" />
+                  <TableColumn fx:id="playTimeColumn" prefWidth="250.0" text="Playtime" />
+                  <TableColumn fx:id="genresColumn" prefWidth="300.0" text="Genre" />
+                  <TableColumn fx:id="dateAddedColumn" prefWidth="260.0" text="Date Added" />
+               </columns>
+               <columnResizePolicy>
+                  <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+               </columnResizePolicy>
+            </TableView>
+         </children>
+         <padding>
+            <Insets bottom="10.0" left="20.0" right="20.0" top="10.0" />
+         </padding>
+      </VBox>
+   </center>
+   <bottom>
+      <HBox alignment="CENTER_RIGHT" BorderPane.alignment="CENTER">
+         <children>
+            <Label fx:id="totalGamesLabel" text="Total games: ..."/>
+         </children>
+         <padding>
+            <Insets bottom="20.0" left="20.0" right="20.0" top="10.0" />
+         </padding>
+      </HBox>
+   </bottom>
+</BorderPane>

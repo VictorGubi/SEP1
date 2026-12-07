@@ -32,6 +32,7 @@ public class VideoGameViewModel
     playTimeProperty = new SimpleStringProperty(videoGame.getPlaytime().toString());
     dateAddedProperty = new SimpleStringProperty(videoGame.getDateAdded().toString());
     genresProperty = new SimpleStringProperty(videoGame.genretoString(videoGame.getGenres()));
+    this.videoGame = videoGame;
   }
   public StringProperty getTitleProperty()
   {

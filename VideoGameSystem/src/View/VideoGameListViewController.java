@@ -1,7 +1,11 @@
 package View;
 
 import Mediator.VideoGameSystemModel;
+import Model.VideoGame;
+import javafx.event.ActionEvent;
+import javafx.event.Event;
 import javafx.fxml.FXML;
+import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.layout.Region;
@@ -14,10 +18,13 @@ public class VideoGameListViewController
   @FXML private TableColumn<VideoGameViewModel, String> playTimeColumn;
   @FXML private TableColumn<VideoGameViewModel, String> dateAddedColumn;
   @FXML private TableColumn<VideoGameViewModel, String> genresColumn;
+  @FXML private Label totalGamesLabel;
   private Region root;
   private ViewHandler viewHandler;
   private VideoGameSystemModel model;
   private ViewState state;
+  private VideoGameListViewModel viewModel;
+  private boolean sorting = false;
 
   public VideoGameListViewController()
   {
@@ -28,19 +35,81 @@ public class VideoGameListViewController
     this.viewHandler = viewHandler;
     this.model = model;
     this.root = root;
-  }
+    this.state = state;
+    this.viewModel = new VideoGameListViewModel(model);
 
-  public void reset()
-  {
     titleColumn.setCellValueFactory(cellData -> cellData.getValue().getTitleProperty());
     consoleColumn.setCellValueFactory(cellData -> cellData.getValue().getConsoleProperty());
     playTimeColumn.setCellValueFactory(cellData -> cellData.getValue().getPlayTimeProperty());
     dateAddedColumn.setCellValueFactory(cellData -> cellData.getValue().getDateAddedProperty());
     genresColumn.setCellValueFactory(cellData -> cellData.getValue().getGenresProperty());
+
+    videoGameListTable.setItems(viewModel.getList());
+
+    consoleColumn.setSortable(false);
+    genresColumn.setSortable(false);
+
+    videoGameListTable.setSortPolicy(table ->
+    {
+      if(sorting) return true;
+      sorting = true;
+      try
+      {
+        if(table.getSortOrder().isEmpty())
+        {
+          viewModel.update();
+          return true;
+        }
+        TableColumn<VideoGameViewModel, ?> column = table.getSortOrder().get(0);
+        boolean asc = column.getSortType() == TableColumn.SortType.ASCENDING;
+
+        if(column == titleColumn)           viewModel.sortByName(asc);
+        else if (column == playTimeColumn)  viewModel.sortByPlayTime(asc);
+        else if (column == dateAddedColumn) viewModel.sortByDateAdded(asc);
+        return true;
+      }
+      finally
+      {
+        sorting = false;
+      }
+    });
+    updateTotalGames();
+  }
+
+  public void reset()
+  {
+    viewModel.update();
+    updateTotalGames();
   }
 
   public Region getRoot()
   {
     return root;
+  }
+
+  @FXML
+  private void updateTotalGames()
+  {
+    try
+    {
+      totalGamesLabel.setText("Total Games: " + model.getNumberOfVideoGames());
+    }
+    catch (Exception e)
+    {
+      totalGamesLabel.setText("Something went wrong: " + e.getMessage());
+    }
+  }
+  @FXML
+  private void removeButtonPressed(Event event)
+  {
+    VideoGameViewModel selected = videoGameListTable.getSelectionModel().getSelectedItem();
+    viewModel.remove(selected.getVideoGame());
+    updateTotalGames();
+  }
+
+
+  @FXML
+  private void addButtonPressed(ActionEvent actionEvent)
+  {
   }
 }

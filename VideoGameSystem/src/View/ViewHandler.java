@@ -35,15 +35,19 @@ public class ViewHandler
     switch (id)
     {
       case "list":
-        root = loadVideoGameListView("VideoGameListView.fxml");
+        root = loadVideoGameListView("VideoGameListView.fxml", state);
         break;
       case "add":
-        root = loadAddVideoGameView("AddVideoGameView.fxml");
+        root = loadAddVideoGameView("AddVideoGameView.fxml", state);
         break;
       case "edit":
-        root = loadEditVideoGameView("EditVideoGameView.fxml");
+        root = loadEditVideoGameView("EditVideoGameView.fxml", state);
         break;
     }
+    currentScene.setRoot(root);
+    primaryStage.setScene(currentScene);
+    primaryStage.setTitle("Video Game System");
+    primaryStage.sizeToScene();
     primaryStage.show();
   }
 
