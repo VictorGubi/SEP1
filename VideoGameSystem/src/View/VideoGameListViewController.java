@@ -32,11 +32,11 @@ public class VideoGameListViewController
 
   public void reset()
   {
-    titleColumn.setCellValueFactory(cellData -> cellData.getValue().getTitleProperty);
-    consoleColumn.setCellValueFactory(cellData -> cellData.getValue().getConsoleProperty);
-    playTimeColumn.setCellValueFactory(cellData -> cellData.getValue().getPlayTimeProperty);
-    dateAddedColumn.setCellValueFactory(cellData -> cellData.getValue().getDateAddedProperty);
-    genresColumn.setCellValueFactory(cellData -> cellData.getValue().getGenresProperty);
+    titleColumn.setCellValueFactory(cellData -> cellData.getValue().getTitleProperty());
+    consoleColumn.setCellValueFactory(cellData -> cellData.getValue().getConsoleProperty());
+    playTimeColumn.setCellValueFactory(cellData -> cellData.getValue().getPlayTimeProperty());
+    dateAddedColumn.setCellValueFactory(cellData -> cellData.getValue().getDateAddedProperty());
+    genresColumn.setCellValueFactory(cellData -> cellData.getValue().getGenresProperty());
   }
 
   public Region getRoot()

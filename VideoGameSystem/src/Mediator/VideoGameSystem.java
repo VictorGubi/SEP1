@@ -77,15 +77,15 @@ public class VideoGameSystem implements VideoGameSystemModel
     return videoGameList.getNumberOfVideoGames();
   }
 
-  @Override public void updatePlayTime(VideoGame videoGame, int hour,
+  @Override public void updatePlayTime(String title,Console console, int hour,
       int minute)
   {
-    videoGameList.updatePlaytime(videoGame, hour, minute);
+    videoGameList.updatePlaytime(title, console, hour, minute);
   }
 
-  @Override public void updateGenre(VideoGame videoGame, Genre[] genres)
+  @Override public void updateGenre(String title, Console console, Genre[] genres)
   {
-    videoGameList.updateGenres(videoGame, genres);
+    videoGameList.updateGenres(title, console, genres);
   }
 
   @Override public int getNumberOfVideoGames()

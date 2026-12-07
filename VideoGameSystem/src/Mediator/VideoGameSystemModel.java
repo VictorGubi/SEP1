@@ -16,8 +16,8 @@ public interface VideoGameSystemModel {
   ArrayList<VideoGame> getVideoGamesByConsole(Console console);
   void clear();
   int getAllVideoGames();
-  void updatePlayTime(VideoGame videoGame, int hour, int minute);
-  void updateGenre(VideoGame videoGame, Genre[] genres);
+  void updatePlayTime(String title, Console console, int hour, int minute);
+  void updateGenre(String title, Console console, Genre[] genres);
   int getNumberOfVideoGames();
   void save();
   void load();

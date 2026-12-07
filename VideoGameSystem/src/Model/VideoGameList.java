@@ -82,22 +82,23 @@ public class VideoGameList
   {
     return videoGames.size();
   }
-  public void updatePlaytime(VideoGame videoGame, int hour, int minute)
+  public void updatePlaytime(String title, Console console, int hour, int minute)
   {
     for(VideoGame videoPlay : videoGames)
     {
-      if(videoPlay.equals(videoGame))
+      if(videoPlay.getTitle().equals(title) && videoPlay.getConsole().equals(console))
       {
         PlayTime p1 = new PlayTime(minute, hour);
         videoPlay.setPlayTime(p1);
       }
     }
   }
-  public void updateGenres(VideoGame videoGame, Genre[] genres)
+  public void updateGenres(String title, Console console, Genre[] genres)
   {
     for(VideoGame videoGenre : videoGames)
     {
-      if(videoGenre.equals(videoGame))
+      if (videoGenre.getTitle().equals(title) && videoGenre.getConsole()
+          .equals(console))
       {
         videoGenre.setGenres(genres);
       }

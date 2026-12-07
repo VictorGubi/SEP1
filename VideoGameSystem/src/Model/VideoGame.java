@@ -1,5 +1,7 @@
 package Model;
 
+import javafx.beans.property.StringProperty;
+
 import java.util.Arrays;
 import java.util.Objects;
 
@@ -111,8 +113,21 @@ public class VideoGame
     return title.equals(other.title) && Objects.equals(playtime, other.playtime)
         && console.equals(other.console) && myDate.equals(other.myDate) && Arrays.equals(genres, other.genres);
   }
+  public String genretoString(Genre[] genres)
+  {
+    StringBuilder sb = new StringBuilder();
+    for(int i = 0;i<genres.length;i++)
+    {
+      if(i>0)
+      {
+        sb.append(", ");
+      }
+      sb.append(genres[i]);
+    }
+    return sb.toString();
+  }
   @Override public String toString()
   {
-    return title + " (" + console + ", " + playtime + ", " + Arrays.toString(genres) + ", " + myDate + ")";
+    return title + " (" + console + ", " + playtime + ", " + genretoString(genres) + ", " + myDate + ")";
   }
 }
