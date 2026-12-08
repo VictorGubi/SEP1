@@ -180,3 +180,76 @@
 .label {
     -fx-text-fill: #475569;
 }
+
+/* ---------- ComboBox ---------- */
+
+.combo-box {
+    -fx-background-color: #ffffff;
+    -fx-background-insets: 0;
+    -fx-background-radius: 8;
+    -fx-border-color: #d5dbe6;
+    -fx-border-radius: 8;
+    -fx-pref-height: 36;
+    -fx-cursor: hand;
+}
+
+.combo-box:hover {
+    -fx-background-color: #eef2f9;
+    -fx-border-color: #b8c2d6;
+}
+
+/* Fokus eller åben: blå kant i stedet for JavaFX' standardramme */
+.combo-box:focused,
+.combo-box:showing {
+    -fx-background-color: #ffffff;
+    -fx-background-insets: 0;
+    -fx-border-color: #3b82f6;
+}
+
+/* Teksten i selve boksen */
+.combo-box .list-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: #2d3748;
+    -fx-font-weight: bold;
+    -fx-padding: 0 0 0 12;
+}
+
+/* Pilen */
+.combo-box .arrow-button {
+    -fx-background-color: transparent;
+    -fx-padding: 0 12 0 0;
+}
+
+.combo-box .arrow {
+    -fx-background-color: #64748b;
+}
+
+/* ---------- Dropdown-listen ---------- */
+/* Popup'en er et eget vindue, så reglerne må ikke ligge under .combo-box */
+
+.combo-box-popup .list-view {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 8;
+    -fx-border-color: #e1e6ef;
+    -fx-border-radius: 8;
+    -fx-padding: 4;
+    -fx-effect: dropshadow(gaussian, rgba(30, 41, 59, 0.15), 14, 0, 0, 3);
+}
+
+.combo-box-popup .list-cell {
+    -fx-background-color: transparent;
+    -fx-background-radius: 6;
+    -fx-text-fill: #1f2937;
+    -fx-padding: 8 12 8 12;
+    -fx-cursor: hand;
+}
+
+.combo-box-popup .list-cell:filled:hover {
+    -fx-background-color: #eef4ff;
+}
+
+.combo-box-popup .list-cell:filled:selected,
+.combo-box-popup .list-cell:filled:selected:hover {
+    -fx-background-color: #dbeafe;
+    -fx-text-fill: #1e3a8a;
+}

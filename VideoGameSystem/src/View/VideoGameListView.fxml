@@ -8,10 +8,8 @@
    <top>
       <HBox alignment="CENTER_LEFT" prefHeight="59.0" prefWidth="800.0" spacing="10.0" BorderPane.alignment="CENTER">
          <children>
-            <Button mnemonicParsing="false" prefWidth="100.0" text="Add" onAction="#addButtonPressed"/>
-            <Button mnemonicParsing="false" prefWidth="100.0" text="Remove" onAction="#removeButtonPressed"/>
-            <Separator orientation="VERTICAL" prefHeight="200.0" prefWidth="412.0" visible="false" />
-            <Button mnemonicParsing="false" prefWidth="100.0" text="Filter" />
+            <Button mnemonicParsing="false" onAction="#addButtonPressed" prefWidth="100.0" text="Add" />
+            <Button mnemonicParsing="false" onAction="#removeButtonPressed" prefWidth="100.0" text="Remove" />
          </children>
          <padding>
             <Insets bottom="10.0" left="20.0" right="20.0" top="20.0" />
@@ -43,7 +41,7 @@
    <bottom>
       <HBox alignment="CENTER_RIGHT" BorderPane.alignment="CENTER">
          <children>
-            <Label fx:id="totalGamesLabel" text="Total games: ..."/>
+            <Label fx:id="totalGamesLabel" text="Total games: ..." />
          </children>
          <padding>
             <Insets bottom="20.0" left="20.0" right="20.0" top="10.0" />

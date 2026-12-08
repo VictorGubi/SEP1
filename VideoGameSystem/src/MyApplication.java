@@ -14,6 +14,5 @@ public class MyApplication extends Application
 
     ViewHandler view = new ViewHandler(model);
     view.start(primaryStage);
-    System.out.println(System.getProperty("user.dir"));
   }
 }

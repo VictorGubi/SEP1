@@ -5,10 +5,10 @@ import Model.VideoGame;
 import javafx.event.ActionEvent;
 import javafx.event.Event;
 import javafx.fxml.FXML;
-import javafx.scene.control.Label;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
+import javafx.scene.control.*;
 import javafx.scene.layout.Region;
+
+import java.util.Optional;
 
 public class VideoGameListViewController
 {
@@ -30,7 +30,8 @@ public class VideoGameListViewController
   {
   }
 
-  public void init(ViewHandler viewHandler, VideoGameSystemModel model, Region root, ViewState state)
+  public void init(ViewHandler viewHandler, VideoGameSystemModel model,
+      Region root, ViewState state)
   {
     this.viewHandler = viewHandler;
     this.model = model;
@@ -38,24 +39,29 @@ public class VideoGameListViewController
     this.state = state;
     this.viewModel = new VideoGameListViewModel(model);
 
-    titleColumn.setCellValueFactory(cellData -> cellData.getValue().getTitleProperty());
-    consoleColumn.setCellValueFactory(cellData -> cellData.getValue().getConsoleProperty());
-    playTimeColumn.setCellValueFactory(cellData -> cellData.getValue().getPlayTimeProperty());
-    dateAddedColumn.setCellValueFactory(cellData -> cellData.getValue().getDateAddedProperty());
-    genresColumn.setCellValueFactory(cellData -> cellData.getValue().getGenresProperty());
+    titleColumn.setCellValueFactory(
+        cellData -> cellData.getValue().getTitleProperty());
+    consoleColumn.setCellValueFactory(
+        cellData -> cellData.getValue().getConsoleProperty());
+    playTimeColumn.setCellValueFactory(
+        cellData -> cellData.getValue().getPlayTimeProperty());
+    dateAddedColumn.setCellValueFactory(
+        cellData -> cellData.getValue().getDateAddedProperty());
+    genresColumn.setCellValueFactory(
+        cellData -> cellData.getValue().getGenresProperty());
 
     videoGameListTable.setItems(viewModel.getList());
 
     consoleColumn.setSortable(false);
     genresColumn.setSortable(false);
 
-    videoGameListTable.setSortPolicy(table ->
-    {
-      if(sorting) return true;
+    videoGameListTable.setSortPolicy(table -> {
+      if (sorting)
+        return true;
       sorting = true;
       try
       {
-        if(table.getSortOrder().isEmpty())
+        if (table.getSortOrder().isEmpty())
         {
           viewModel.update();
           return true;
@@ -63,9 +69,12 @@ public class VideoGameListViewController
         TableColumn<VideoGameViewModel, ?> column = table.getSortOrder().get(0);
         boolean asc = column.getSortType() == TableColumn.SortType.ASCENDING;
 
-        if(column == titleColumn)           viewModel.sortByName(asc);
-        else if (column == playTimeColumn)  viewModel.sortByPlayTime(asc);
-        else if (column == dateAddedColumn) viewModel.sortByDateAdded(asc);
+        if (column == titleColumn)
+          viewModel.sortByName(asc);
+        else if (column == playTimeColumn)
+          viewModel.sortByPlayTime(asc);
+        else if (column == dateAddedColumn)
+          viewModel.sortByDateAdded(asc);
         return true;
       }
       finally
@@ -87,8 +96,7 @@ public class VideoGameListViewController
     return root;
   }
 
-  @FXML
-  private void updateTotalGames()
+  @FXML private void updateTotalGames()
   {
     try
     {
@@ -99,17 +107,48 @@ public class VideoGameListViewController
       totalGamesLabel.setText("Something went wrong: " + e.getMessage());
     }
   }
-  @FXML
-  private void removeButtonPressed(Event event)
+
+  @FXML private void removeButtonPressed(Event event)
   {
-    VideoGameViewModel selected = videoGameListTable.getSelectionModel().getSelectedItem();
-    viewModel.remove(selected.getVideoGame());
-    updateTotalGames();
+    VideoGameViewModel selected = videoGameListTable.getSelectionModel()
+        .getSelectedItem();
+
+    if (selected != null)
+    {
+      if (alertCancel())
+      {
+        viewModel.remove(selected.getVideoGame());
+        updateTotalGames();
+      }
+    }
+    else alertInformation();
   }
 
-
-  @FXML
-  private void addButtonPressed(ActionEvent actionEvent)
+  @FXML private void addButtonPressed(ActionEvent actionEvent)
   {
+    reset();
+    viewHandler.openView("add");
+  }
+
+  @FXML private boolean alertInformation()
+  {
+    Alert alert = new Alert(Alert.AlertType.INFORMATION);
+    alert.setTitle("Information");
+    alert.setHeaderText(
+        "Please select an item in the table before pressing 'Remove'!");
+    Optional<ButtonType> result = alert.showAndWait();
+    return (result.get()==ButtonType.OK);
+  }
+  @FXML private boolean alertCancel()
+  {
+    VideoGameViewModel selected = videoGameListTable.getSelectionModel()
+        .getSelectedItem();
+    Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+    alert.setTitle("Confirmation");
+    alert.setHeaderText(
+        "Removing [" + videoGameListTable.getSelectionModel().getSelectedItem().getVideoGame().getTitle() + ": " +
+            videoGameListTable.getSelectionModel().getSelectedItem().getVideoGame().getConsole().toString() +"] \n\nThis action cannot be undone\nAre you sure?");
+    Optional<ButtonType> result = alert.showAndWait();
+    return (result.isPresent()) && (result.get()==ButtonType.OK);
   }
 }
