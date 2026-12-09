@@ -6,6 +6,7 @@ import javafx.event.ActionEvent;
 import javafx.event.Event;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Region;
 
 import java.util.Optional;
@@ -19,6 +20,9 @@ public class VideoGameListViewController
   @FXML private TableColumn<VideoGameViewModel, String> dateAddedColumn;
   @FXML private TableColumn<VideoGameViewModel, String> genresColumn;
   @FXML private Label totalGamesLabel;
+  @FXML private Button addButton;
+  @FXML private Button removeButton;
+  @FXML private Button editButton;
   private Region root;
   private ViewHandler viewHandler;
   private VideoGameSystemModel model;
@@ -108,14 +112,14 @@ public class VideoGameListViewController
     }
   }
 
-  @FXML private void removeButtonPressed(Event event)
+  @FXML private void removeButtonPressed()
   {
     VideoGameViewModel selected = videoGameListTable.getSelectionModel()
         .getSelectedItem();
 
     if (selected != null)
     {
-      if (alertCancel())
+      if (alertRemove())
       {
         viewModel.remove(selected.getVideoGame());
         updateTotalGames();
@@ -124,7 +128,7 @@ public class VideoGameListViewController
     else alertInformation();
   }
 
-  @FXML private void addButtonPressed(ActionEvent actionEvent)
+  @FXML private void addButtonPressed()
   {
     reset();
     viewHandler.openView("add");
@@ -139,7 +143,7 @@ public class VideoGameListViewController
     Optional<ButtonType> result = alert.showAndWait();
     return (result.get()==ButtonType.OK);
   }
-  @FXML private boolean alertCancel()
+  @FXML private boolean alertRemove()
   {
     VideoGameViewModel selected = videoGameListTable.getSelectionModel()
         .getSelectedItem();
@@ -150,5 +154,17 @@ public class VideoGameListViewController
             videoGameListTable.getSelectionModel().getSelectedItem().getVideoGame().getConsole().toString() +"] \n\nThis action cannot be undone\nAre you sure?");
     Optional<ButtonType> result = alert.showAndWait();
     return (result.isPresent()) && (result.get()==ButtonType.OK);
+  }
+
+  @FXML private void editButtonPressed()
+  {
+    VideoGameViewModel selected = videoGameListTable.getSelectionModel()
+        .getSelectedItem();
+
+    if (selected != null)
+    {
+      state.setSelectedVideoGame(selected.getVideoGame());
+      viewHandler.openView("edit");
+    }
   }
 }

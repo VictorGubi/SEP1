@@ -8,8 +8,9 @@
    <top>
       <HBox alignment="CENTER_LEFT" prefHeight="59.0" prefWidth="800.0" spacing="10.0" BorderPane.alignment="CENTER">
          <children>
-            <Button mnemonicParsing="false" onAction="#addButtonPressed" prefWidth="100.0" text="Add" />
-            <Button mnemonicParsing="false" onAction="#removeButtonPressed" prefWidth="100.0" text="Remove" />
+            <Button mnemonicParsing="false" onAction="#addButtonPressed" prefWidth="100.0" text="Add" fx:id="addButton" />
+            <Button mnemonicParsing="false" onAction="#removeButtonPressed" prefWidth="100.0" text="Remove" fx:id="removeButton" />
+            <Button mnemonicParsing="false" onAction="#editButtonPressed" prefWidth="100.0" text="Edit" fx:id="editButton" />
          </children>
          <padding>
             <Insets bottom="10.0" left="20.0" right="20.0" top="20.0" />

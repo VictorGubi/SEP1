@@ -110,6 +110,20 @@ public class VideoGameList
       }
     }
   }
+  public void setVideoGame(VideoGame videoGame, String title, Console console, PlayTime playTime, Genre[] genres)
+  {
+    for (VideoGame editVideoGame : videoGames)
+    {
+      if (editVideoGame.equals(videoGame))
+      {
+        editVideoGame.setTitle(title);
+        editVideoGame.setConsole(console);
+        editVideoGame.setPlayTime(playTime);
+        editVideoGame.setGenres(genres);
+      }
+    }
+  }
+
   @Override public String toString()
   {
     String result = "";

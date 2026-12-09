@@ -16,40 +16,16 @@ public class VideoGame
 
   public VideoGame(String title, Console console, PlayTime playTime, Genre[] genres)
   {
-    if(title == null || title.isBlank())
-    {
-      throw new IllegalArgumentException("Title cannot be null or blank");
-    }
-    if(console == null)
-    {
-      throw new IllegalArgumentException("Console cannot be null");
-    }
-    if(genres == null)
-    {
-      throw new IllegalArgumentException("Genres cannot be null");
-    }
-    this.title = title;
-    this.console = console;
+    setTitle(title);
+    setConsole(console);
     setPlayTime(playTime.copy());
-    this.myDate = new MyDate();
     setGenres(genres);
+    this.myDate = new MyDate();
   }
   public VideoGame(String title, Console console, Genre[] genres)
   {
-    if(title == null || title.isBlank())
-    {
-      throw new IllegalArgumentException("Title cannot be null or blank");
-    }
-    if(console == null)
-    {
-      throw new IllegalArgumentException("Console cannot be null");
-    }
-    if(genres == null)
-    {
-      throw new IllegalArgumentException("Genres cannot be null");
-    }
-    this.title = title;
-    this.console = console;
+    setTitle(title);
+    setConsole(console);
     this.playtime = new PlayTime(0,0);
     this.myDate = new MyDate();
     setGenres(genres);
@@ -83,6 +59,25 @@ public class VideoGame
 
     this.playtime = playTime.copy();
   }
+
+  public void setTitle(String title)
+  {
+    if(title == null || title.isBlank())
+    {
+      throw new IllegalArgumentException("Title cannot be null or blank");
+    }
+    this.title = title;
+  }
+
+  public void setConsole(Console console)
+  {
+    if(console == null)
+    {
+      throw new IllegalArgumentException("Console must not be null");
+    }
+    this.console = console;
+  }
+
   public void setGenres(Genre[] genres) {
     if (genres == null || genres.length < 1 || genres.length > MAX_NUMBER_OF_GENRES)
     {
@@ -126,6 +121,7 @@ public class VideoGame
     }
     return sb.toString();
   }
+
   @Override public String toString()
   {
     return title + " (" + console + ", " + playtime + ", " + genretoString(genres) + ", " + myDate + ")";

@@ -1,9 +1,6 @@
 package Mediator;
 
-import Model.Console;
-import Model.Genre;
-import Model.VideoGame;
-import Model.VideoGameList;
+import Model.*;
 
 import java.util.ArrayList;
 
@@ -89,6 +86,12 @@ public class VideoGameSystem implements VideoGameSystemModel
   @Override public void updateGenre(String title, Console console, Genre[] genres)
   {
     videoGameList.updateGenres(title, console, genres);
+    save();
+  }
+
+  @Override public void setVideoGame(VideoGame videoGame, String title, Console console, PlayTime playTime, Genre[] genres)
+  {
+    videoGameList.setVideoGame(videoGame, title, console, playTime, genres);
     save();
   }
 

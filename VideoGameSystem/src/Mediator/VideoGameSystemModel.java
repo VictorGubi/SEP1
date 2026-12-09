@@ -2,6 +2,7 @@ package Mediator;
 
 import Model.Console;
 import Model.Genre;
+import Model.PlayTime;
 import Model.VideoGame;
 
 import java.util.ArrayList;
@@ -18,6 +19,7 @@ public interface VideoGameSystemModel {
   int getAllVideoGames();
   void updatePlayTime(String title, Console console, int hour, int minute);
   void updateGenre(String title, Console console, Genre[] genres);
+  void setVideoGame(VideoGame videoGame, String title, Console console, PlayTime playTime, Genre[] genres);
   int getNumberOfVideoGames();
   void save();
   void load();

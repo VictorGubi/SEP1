@@ -2,11 +2,17 @@ package View;
 
 import Mediator.VideoGameSystemModel;
 import Model.Genre;
+import Model.PlayTime;
+import Model.VideoGame;
+import Model.Console;
+import javafx.application.Platform;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.layout.Region;
+
+import java.util.Optional;
 
 public class AddVideoGameViewController
 {
@@ -14,7 +20,7 @@ public class AddVideoGameViewController
   @FXML private TextField consoleTextField;
   @FXML private TextField playTimeTextField;
   @FXML private ComboBox<Genre> genresComboBox;
-  private final ObservableList<Genre> SELECTED_GENRES = FXCollections.observableArrayList();
+  private final ObservableList<Genre> selectedGenres = FXCollections.observableArrayList();
   @FXML private ListView<Genre> genresListView;
   @FXML private Button clearListViewButton;
   @FXML private TextField consoleModelTextField;
@@ -35,35 +41,35 @@ public class AddVideoGameViewController
     this.root = root;
 
     genresComboBox.setItems(FXCollections.observableArrayList(Genre.values()));
-    genresListView.setItems(SELECTED_GENRES);
+    genresListView.setItems(selectedGenres);
     genresComboBox.setOnAction(e ->
     {
       Genre genre = genresComboBox.getValue();
       if (genre != null)
       {
         addGenreToListView(genre);
-        genresComboBox.setValue(null);
+        Platform.runLater(() -> genresComboBox.setValue(null));
       }
     });
   }
 
   public void addGenreToListView(Genre genre)
   {
-    if (!SELECTED_GENRES.contains(genre))
+    if (!selectedGenres.contains(genre))
     {
-      SELECTED_GENRES.add(genre);
+      selectedGenres.add(genre);
     }
   }
 
   @FXML private void clearListView()
   {
-    SELECTED_GENRES.clear();
+    selectedGenres.clear();
   }
 
 
   public void reset()
   {
-    SELECTED_GENRES.clear();
+    selectedGenres.clear();
     titleTextField.setText("");
     consoleTextField.setText("");
     consoleModelTextField.setText("");
@@ -79,7 +85,50 @@ public class AddVideoGameViewController
   @FXML
   private void videoGameSubmitButton()
   {
+    try
+    {
+    String title = titleTextField.getText().trim();
 
+    String consoleName = consoleTextField.getText().trim();
+    String consoleModel = consoleModelTextField.getText().trim();
+    Console console = new Console(consoleName, consoleModel);
+
+    int hours;
+    if (hoursPlayTimeTextField.getText().trim().isEmpty())
+    {
+      hours = 0;
+    }
+    else
+    {
+      hours = Integer.parseInt(hoursPlayTimeTextField.getText());
+    }
+
+    int minutes;
+    if (minutesPlayTimeTextField.getText().trim().isEmpty())
+    {
+      minutes = 0;
+    }
+    else
+    {
+      minutes = Integer.parseInt(minutesPlayTimeTextField.getText());
+    }
+
+    PlayTime playTime = new PlayTime(minutes, hours);
+
+    Genre[] genres = selectedGenres.toArray(new Genre[0]);
+
+    model.addVideoGame(new VideoGame(title, console, playTime, genres));
+    reset();
+    viewHandler.openView("list");
+    }
+    catch (NumberFormatException e)
+    {
+      showError("Hours and minutes must be whole numbers.");
+    }
+    catch (IllegalArgumentException e)
+    {
+      showError(e.getMessage());
+    }
   }
 
   @FXML
@@ -87,5 +136,14 @@ public class AddVideoGameViewController
   {
     reset();
     viewHandler.openView("list");
+  }
+
+
+  private void showError(String message)
+  {
+    Alert alert = new Alert(Alert.AlertType.ERROR);
+    alert.setTitle("Invalid Input");
+    alert.setHeaderText(message);
+    alert.showAndWait();
   }
 }
