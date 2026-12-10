@@ -59,6 +59,9 @@ public class VideoGameListViewController
     consoleColumn.setSortable(false);
     genresColumn.setSortable(false);
 
+    videoGameListTable.setOnSort(event ->
+        videoGameListTable.getSelectionModel().clearSelection());
+
     videoGameListTable.setSortPolicy(table -> {
       if (sorting)
         return true;
