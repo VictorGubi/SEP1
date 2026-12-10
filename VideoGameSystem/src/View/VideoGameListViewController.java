@@ -1,12 +1,17 @@
 package View;
 
 import Mediator.VideoGameSystemModel;
+import Model.Console;
+import Model.Genre;
 import Model.VideoGame;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.event.Event;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Region;
 
 import java.util.Optional;
@@ -94,6 +99,7 @@ public class VideoGameListViewController
 
   public void reset()
   {
+    videoGameListTable.setItems(viewModel.getList());
     viewModel.update();
     updateTotalGames();
   }
@@ -159,6 +165,16 @@ public class VideoGameListViewController
     return (result.isPresent()) && (result.get()==ButtonType.OK);
   }
 
+  @FXML private boolean alertDeleteAll()
+  {
+    Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+    alert.setTitle("Confirmation");
+    alert.setHeaderText(
+        "Removing [ ALL VIDEO GAMES ] \n\nThis action cannot be undone\nAre you sure?");
+    Optional<ButtonType> result = alert.showAndWait();
+    return (result.isPresent()) && (result.get()==ButtonType.OK);
+  }
+
   @FXML private void editButtonPressed()
   {
     VideoGameViewModel selected = videoGameListTable.getSelectionModel()
@@ -168,6 +184,59 @@ public class VideoGameListViewController
     {
       state.setSelectedVideoGame(selected.getVideoGame());
       viewHandler.openView("edit");
+    }
+  }
+
+  @FXML
+  private void filterVideoGameButtonPressed()
+  {
+    ComboBox<Genre> genreBox =
+        new ComboBox<>(FXCollections.observableArrayList(Genre.values()));
+    genreBox.setPromptText("Any genre");
+
+    // the consoles that exist in your games, each only once
+    ObservableList<Console> consoles = FXCollections.observableArrayList();
+    for (VideoGame game : model.sortVideoGamesByName())
+    {
+      if (!consoles.contains(game.getConsole()))
+      {
+        consoles.add(game.getConsole());
+      }
+    }
+    ComboBox<Console> consoleBox = new ComboBox<>(consoles);
+    consoleBox.setPromptText("Any console");
+
+    GridPane grid = new GridPane();
+    grid.setHgap(10);
+    grid.setVgap(10);
+    grid.addRow(0, new Label("Genre:"), genreBox);
+    grid.addRow(1, new Label("Console:"), consoleBox);
+
+    ButtonType showAll = new ButtonType("Show all");
+    Dialog<ButtonType> dialog = new Dialog<>();
+    dialog.setTitle("Filter");
+    dialog.getDialogPane().setContent(grid);
+    dialog.getDialogPane().getButtonTypes().addAll(ButtonType.OK, showAll, ButtonType.CANCEL);
+
+    Optional<ButtonType> result = dialog.showAndWait();
+    if (result.isPresent() && result.get() == ButtonType.OK)
+    {
+      viewModel.setFilter(genreBox.getValue(), consoleBox.getValue());
+      videoGameListTable.setItems(viewModel.getFilteredList());
+    }
+    else if (result.isPresent() && result.get() == showAll)
+    {
+      reset();
+    }
+  }
+
+  @FXML private void deleteAllButtonPressed()
+  {
+    if (alertDeleteAll())
+    {
+      model.clear();
+      viewModel.update();
+      updateTotalGames();
     }
   }
 }

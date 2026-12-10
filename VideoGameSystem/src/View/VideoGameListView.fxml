@@ -3,8 +3,9 @@
 <?import javafx.geometry.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
 
-<BorderPane prefHeight="400.0" prefWidth="800.0" stylesheets="@VideoGameListView.css" userData="Video Game List" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="View.VideoGameListViewController">
+<BorderPane prefHeight="600.0" prefWidth="800.0" stylesheets="@VideoGameListView.css" userData="Video Game List" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="View.VideoGameListViewController">
    <top>
       <HBox alignment="CENTER_LEFT" prefHeight="59.0" prefWidth="800.0" spacing="10.0" BorderPane.alignment="CENTER">
          <children>
@@ -13,7 +14,7 @@
             <Button fx:id="editButton" mnemonicParsing="false" onAction="#editButtonPressed" prefWidth="100.0" text="Edit" />
             <HBox alignment="CENTER_RIGHT" prefHeight="35.0" prefWidth="431.0">
                <children>
-                  <Button mnemonicParsing="false" prefHeight="35.0" prefWidth="88.0" text="Filter" />
+                  <Button mnemonicParsing="false" onAction="#filterVideoGameButtonPressed" prefHeight="35.0" prefWidth="88.0" text="Filter" />
                </children>
             </HBox>
          </children>
@@ -47,6 +48,15 @@
    <bottom>
       <HBox alignment="CENTER_RIGHT" BorderPane.alignment="CENTER">
          <children>
+            <HBox prefHeight="18.0" prefWidth="682.0">
+               <children>
+                  <Button mnemonicParsing="false" onAction="#deleteAllButtonPressed" prefHeight="35.0" prefWidth="106.0" text="Delete All">
+                     <font>
+                        <Font name="System Italic" size="12.0" />
+                     </font>
+                  </Button>
+               </children>
+            </HBox>
             <Label fx:id="totalGamesLabel" text="Total games: ..." />
          </children>
          <padding>
