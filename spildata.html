@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="da">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spildata</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="spil.js" defer></script>
+</head>
+
+<body>
+<header>
+    <nav aria-label="Hovedmenu">
+        <a href="index.html">01 Om samlingen</a>
+        <a href="samling.html">02 Samlingen</a>
+        <a href="spildata.html" aria-current="page">03 Spildata</a>
+        <a href="kontakt.html">04 Kontakt</a>
+    </nav>
+</header>
+
+<main>
+    <h1>Spildata</h1>
+    <p>Her vises alle spil i samlingen. Tilføjelsesdatoer og spiltider er testdata.</p>
+
+    <div class="table-wrap" role="region" aria-label="Spiloversigt" tabindex="0">
+        <table aria-label="Oplysninger om spillene">
+            <thead>
+            <tr>
+                <th scope="col">Titel</th>
+                <th scope="col">Konsol</th>
+                <th scope="col">Tilføjelsesdato</th>
+                <th scope="col">Spiltid</th>
+                <th scope="col">Genrer</th>
+            </tr>
+            </thead>
+            <tbody id="spil-tabel"></tbody>
+        </table>
+    </div>
+</main>
+
+<footer>SEP1-projekt · Side 03 / 04 · Testdata</footer>
+</body>
+
+</html>
